@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>EMBEDDED NOTES</title>
+</head>
+<body>
+
+
+<header>
+    <canvas id="matrix"></canvas>
+    <div class="header-content">
+        <h1>EMBEDDED NOTES</h1>
+        <nav>
+            <a onclick="showSection('about')" id="nav-about" class="active">/ABOUT</a>
+            <a onclick="showSection('blog')" id="nav-blog">/BLOG</a>
+            <a onclick="showSection('roadmap')" id="nav-roadmap">/ROADMAP</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="about" class="content-section active">
+        <div class="about-content">
+            <div class="meta">// НАЩО ЦЕЙ БЛОГ?</div>
+            <p>
+                Привіт! Я веб девелопер з 2021 року і вивчаю <span class="highlight">computer science</span> з 2020. Мені стало нудно писати CRUD та валідацію формочок, і я вирішив заглиблюватись в те, як працює залізо. Одного Arduino маловато, тому я попросив у друга <span class="highlight">STM32</span>, знайшов пару статей/гайдів і створив репозиторій для практики.
+            </p>
+            <p>
+                Цей блог - звалище моїх думок про залізо, і в першу чергу потрібен мені, щоб <strong>трекати</strong> прогрес, <strong>нотувати</strong> складні теми, <strong>ділитись</strong> ідеями та пет-проєктами з друзями.
+            </p>
+        </div>
+        <div class="about-content">
+            <div class="meta">// ПРО IDE</div>
+            <p>
+                Мені не подобається <span class="highlight">CubeIDE</span>. Вона лякає своїм інтерфейсом і різноманітністю фічей. Це добре коли ти вже знаєш, що тобі потрібно, але на початку надто ускладнено. І одночасно дуже спрощує роботу, а хочеться таки знати, що ж відбувається там, під капотом викликів функцій <strong>HAL</strong>.
+            </p>
+            <p>
+                Тому я використовую <span class="highlight">Visual Studio Code</span> як текстовий редактор та додаткові тули для компіляції та завантаження коду. Я також використовую <span class="highlight">PlatformIO</span> для програмування під <strong>ESP32</strong> з Arduino фреймворком, проте цей блог не про нього.
+            </p>
+        </div>
+        <div class="about-content">
+            <div class="meta">// ПРО МОВНІ МОДЕЛІ</div>
+            <p>
+                Я свідомо відмовляюсь від використання LLM для вивчення embedded. Навіть для простого пошуку.
+            </p>
+            <p>
+                Згадуючи як я вчив веб у 2021 році, шукаючи відповіді на форумах, в ютуб чи навіть книжках, і знаходячи паралельно зовсім іншу цікаву інформацію, яка не стосувалася початкового питання, я не хочу втрачати можливість пройти цей чудовий шлях і в світі мікроконтролерів.
+            </p>
+        </div>
+    </section>
+
+    <section id="blog" class="content-section">
+        <div class="meta">// НОВІШІ ПОСТИ</div>
+        <div class="post-list">
+            <article class="post-card">
+                <div class="meta">2026-04-19 | STM32</div>
+                <h2>Перше мігання</h2>
+                <p>На STM32F072B-DISCOVERY без CubeMX та HAL.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="roadmap" class="content-section">
+        <div class="meta">// ТЕМИ ДЛЯ ВИВЧЕННЯ</div>
+        <div class="roadmap-container">
+            <div class="roadmap-column">
+                <h3 class="column-title">МІКРОКОНТРОЛЕРИ ТА ПЕРИФЕРІЯ</h3>
+                <div class="roadmap-card">
+                    <div class="card-header">
+                        <span class="status-box done"></span>
+                        <h4>GPIO</h4>
+                    </div>
+                    <p>універсальні порти введення-виведення</p>
+                </div>
+                <div class="roadmap-card">
+                    <div class="card-header">
+                        <span class="status-box done"></span>
+                        <h4>ADC & DAC</h4>
+                    </div>
+                    <p>аналого-цифровий та цифро-аналоговий перетворювачі</p>
+                </div>
+                <div class="roadmap-card">
+                    <div class="card-header">
+                        <span class="status-box todo"></span>
+                        <h4>PWM</h4>
+                    </div>
+                    <p>широтно-імпульсна модуляція</p>
+                </div>
+            </div>
+
+            <div class="roadmap-column">
+                <h3 class="column-title">EMBEDDED C</h3>
+                <div class="roadmap-card">
+                    <div class="card-header">
+                        <span class="status-box todo"></span>
+                        <h4>POINTERS</h4>
+                    </div>
+                    <p>використання вказівників</p>
+                </div>
+                <div class="roadmap-card">
+                    <div class="card-header">
+                        <span class="status-box todo"></span>
+                        <h4>STACK VS HEAP</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    МІЙ ШЛЯХ В EMBEDDED
+</footer>
+
+<script>
+    function showSection(sectionId) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        
+        document.getElementById(sectionId).classList.add('active');
+        document.getElementById('nav-' + sectionId).classList.add('active');
+    }
+</script>
+
+<script>
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const alphabet = '0123456789ABCDEF';
+
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+
+    const rainDrops = [];
+
+    for (let x = 0; x < columns; x++) {
+        rainDrops[x] = 1;
+    }
+
+    const draw = () => {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#0F0';
+        ctx.font = fontSize + 'px monospace';
+
+        for (let i = 0; i < rainDrops.length; i++) {
+            const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+            ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+            if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                rainDrops[i] = 0;
+            }
+            rainDrops[i]++;
+        }
+    };
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    setInterval(draw, 30);
+</script>
+
+</body>
+</html>
